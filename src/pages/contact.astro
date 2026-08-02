@@ -20,15 +20,16 @@ const teamSizes = ['Just me', '2–9 people', '10–24 people', '25–49 people'
     <div class="wrap layout">
       <div class="intro">
         <p class="eyebrow">Request a demo</p>
-        <h1>See it against your own materials</h1>
+        <h1>See how it fits what you already run</h1>
         <p class="lede">
-          Send us one product and its bill of materials. We will walk you through stock,
-          purchasing and a production build using your data, not a canned dataset.
+          Tell us what you use today — spreadsheets, an accounting package, a webshop —
+          and we will show you how WickFlow sits alongside it, using your own products
+          and materials rather than a canned dataset.
         </p>
         <ul class="ticks">
           <li>30 minutes, screen-shared, no slide deck</li>
+          <li>We cover data import, integrations and what self-hosting involves</li>
           <li>We tell you if it is a poor fit</li>
-          <li>No sales sequence afterwards</li>
         </ul>
       </div>
 
@@ -71,11 +72,24 @@ const teamSizes = ['Just me', '2–9 people', '10–24 people', '25–49 people'
 
             <div class="field">
               <label for="team_size">Team size</label>
-              <select id="team_size" name="team_size">
+              <select id="team_size" name="team_size" required>
+                <option value="" disabled selected>
+                  Select…
+                </option>
                 {teamSizes.map((size) => (
                   <option value={size}>{size}</option>
                 ))}
               </select>
+            </div>
+
+            <div class="field">
+              <label for="systems">What systems do you use today?</label>
+              <input
+                id="systems"
+                name="systems"
+                type="text"
+                placeholder="Spreadsheets, Xero, Shopify…"
+              />
             </div>
 
             <div class="field">
@@ -101,12 +115,8 @@ const teamSizes = ['Just me', '2–9 people', '10–24 people', '25–49 people'
           <div class="card form">
             <h2>Form not configured yet</h2>
             <p>
-              Set <code>PUBLIC_WEB3FORMS_KEY</code> to enable this form. Until then, email
-              us directly.
+              Set <code>PUBLIC_WEB3FORMS_KEY</code> to enable this form.
             </p>
-            <a class="btn btn--primary" href={`mailto:${SITE.contactEmail}`}>
-              {SITE.contactEmail}
-            </a>
           </div>
         )
       }

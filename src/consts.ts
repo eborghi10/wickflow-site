@@ -18,9 +18,7 @@ export const SITE = {
   tagline: 'Inventory & procurement for small manufacturers',
   description:
     'WickFlow tracks raw materials, multi-level BOMs and purchase orders so a missing component never halts a production run.',
-  url: 'https://eborghi10.github.io/wickflow-site',
-  appUrl: 'https://app.wickflow.app',
-  contactEmail: 'hello@wickflow.app'
+  url: 'https://eborghi10.github.io/wickflow-site'
 } as const;
 
 /**
@@ -54,8 +52,7 @@ export const FORM = {
 
 export const NAV = [
   { label: 'Features', href: '/features/' },
-  { label: 'Pricing', href: '/pricing/' },
-  { label: 'Request a demo', href: '/contact/' }
+  { label: 'Pricing', href: '/pricing/' }
 ] as const;
 
 export type Feature = {
@@ -132,106 +129,93 @@ export const FEATURES: Feature[] = [
   }
 ];
 
-export type Tier = {
+export type Plan = {
   name: string;
-  monthly: number | null;
-  annualMonthly: number | null;
+  price: string;
+  cadence: string;
   blurb: string;
   featured?: boolean;
   cta: string;
   highlights: string[];
 };
 
-/** Annual billing is two months free, i.e. monthly * 10 / 12, rounded. */
-export const TIERS: Tier[] = [
+/**
+ * Commercial model: hosting and support are the ONLY differentiators.
+ * Every plan includes every feature.
+ *
+ * Do not reintroduce caps on users, SKUs, locations or orders. None of them are
+ * enforced in the product, so advertising them would be a misleading claim
+ * under the NZ Fair Trading Act 1986 (see docs/PRD.md section 10.1).
+ *
+ * TODO: prices below are PLACEHOLDERS and must be confirmed before launch.
+ * Sanity check against docs/PRD.md section 13.3, which puts infrastructure at
+ * roughly USD 60-130/month for 1-10 tenants.
+ */
+export const PLANS: Plan[] = [
   {
-    name: 'Free',
-    monthly: 0,
-    annualMonthly: 0,
-    blurb: 'For a solo maker getting organised.',
-    cta: 'Request access',
-    highlights: [
-      '2 users',
-      '50 SKUs',
-      '1 location',
-      '25 sales orders / month',
-      '2 BOM levels',
-      'Community support'
-    ]
-  },
-  {
-    name: 'Starter',
-    monthly: 59,
-    annualMonthly: 49,
-    blurb: 'For a small workshop with a real production process.',
+    name: 'Self-hosted',
+    price: '$490',
+    cadence: 'per year',
+    blurb: 'Run it on your own hardware. Your data never leaves your network.',
     cta: 'Request a demo',
     highlights: [
-      '3 users, then $15/user/mo',
-      '500 SKUs',
-      'Unlimited BOM levels',
-      '200 sales orders / month',
-      'Rate-limited REST API',
-      'Knowledge base support'
+      'Every feature, no limits',
+      'Unlimited users, SKUs and locations',
+      'Docker Compose stack or Windows installer',
+      'Twelve months of updates included',
+      'You manage backups and upgrades',
+      'Email support, two business days'
     ]
   },
   {
-    name: 'Professional',
-    monthly: 99,
-    annualMonthly: 82,
-    blurb: 'For a growing team that needs integrations.',
+    name: 'Cloud',
+    price: '$99',
+    cadence: 'per month',
+    blurb: 'We host, back up and update it. Nothing for you to maintain.',
     featured: true,
     cta: 'Request a demo',
     highlights: [
-      '10 users, then $12/user/mo',
-      '5,000 SKUs',
-      '3 locations',
-      '2,000 sales orders / month',
-      'Full REST API',
-      'Email support, 48h SLA'
-    ]
-  },
-  {
-    name: 'Business',
-    monthly: 179,
-    annualMonthly: 149,
-    blurb: 'For multi-site operations at volume.',
-    cta: 'Request a demo',
-    highlights: [
-      '25 users, then $10/user/mo',
-      'Unlimited SKUs',
-      '10 locations',
-      '10,000 sales orders / month',
-      'REST API + webhooks',
-      'Priority support, 8h SLA'
+      'Every feature, no limits',
+      'Unlimited users, SKUs and locations',
+      'Managed hosting with daily backups',
+      'Updates applied automatically',
+      'Priority support, eight hour response',
+      'Two months free on annual billing'
     ]
   },
   {
     name: 'Enterprise',
-    monthly: null,
-    annualMonthly: null,
-    blurb: 'For factories with bespoke requirements.',
+    price: 'Custom',
+    cadence: '',
+    blurb: 'For multi-site or regulated operations.',
     cta: 'Talk to us',
     highlights: [
-      'Unlimited users and SKUs',
-      'Unlimited locations and orders',
-      'Full API with an uptime SLA',
+      'Everything in Cloud',
+      'Contractual uptime SLA',
       'Dedicated customer success manager',
-      'Negotiated per-user pricing'
+      'Custom integrations included',
+      'Deployment in your preferred region',
+      'Security review and audit support'
     ]
   }
 ];
 
-export type AddOn = { name: string; price: number; minimumTier: string };
+export type Integration = { name: string; note: string };
 
-export const ADD_ONS: AddOn[] = [
-  { name: 'Shopify connector', price: 39, minimumTier: 'Professional' },
-  { name: 'WooCommerce connector', price: 39, minimumTier: 'Professional' },
-  { name: 'Xero accounting sync', price: 29, minimumTier: 'Professional' },
-  { name: 'QuickBooks Online sync', price: 29, minimumTier: 'Professional' },
-  { name: 'Advanced reporting & analytics', price: 49, minimumTier: 'Starter' },
-  { name: 'Traceability & compliance', price: 59, minimumTier: 'Professional' },
-  { name: 'Multi-location warehouse management', price: 49, minimumTier: 'Business' },
-  { name: 'Custom webhook integrations', price: 19, minimumTier: 'Professional' }
+/**
+ * Integration work is sold as a service, quoted per project. These are not
+ * feature flags withheld from a tier.
+ */
+export const INTEGRATIONS: Integration[] = [
+  { name: 'Shopify', note: 'Orders sync inbound and deplete raw materials via BOM.' },
+  { name: 'WooCommerce', note: 'The same flow for WordPress storefronts.' },
+  { name: 'Xero', note: 'Fulfilled purchase orders pushed across as payable bills.' },
+  { name: 'QuickBooks Online', note: 'The same flow for QuickBooks users.' },
+  { name: 'Custom webhooks', note: 'Generic HTTP hooks for anything you already run.' },
+  {
+    name: 'Bespoke integration',
+    note: 'Your ERP, storefront or in-house system. Scoped and quoted per project.'
+  }
 ];
 
 export type Competitor = { name: string; entryPrice: string; note: string };
