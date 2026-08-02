@@ -83,13 +83,8 @@ const teamSizes = ['Just me', '2–9 people', '10–24 people', '25–49 people'
               </p>
             </div>
 
-            {FORM.turnstileSiteKey && (
-              <div
-                class="cf-turnstile"
-                data-sitekey={FORM.turnstileSiteKey}
-                data-theme="light"
-                data-action="demo-request"
-              ></div>
+            {FORM.hcaptchaSiteKey && (
+              <div class="h-captcha" data-sitekey={FORM.hcaptchaSiteKey} data-captcha="true"></div>
             )}
 
             <button class="btn btn--primary submit" type="submit">Request a demo</button>
@@ -106,7 +101,7 @@ const teamSizes = ['Just me', '2–9 people', '10–24 people', '25–49 people'
             <h2>Form not configured yet</h2>
             <p>
               Set <code>PUBLIC_WEB3FORMS_KEY</code> (and optionally
-              <code>PUBLIC_TURNSTILE_SITE_KEY</code>) to enable this form. Until then, email
+              <code>PUBLIC_HCAPTCHA_SITE_KEY</code>) to enable this form. Until then, email
               us directly.
             </p>
             <a class="btn btn--primary" href={`mailto:${SITE.contactEmail}`}>
@@ -119,8 +114,8 @@ const teamSizes = ['Just me', '2–9 people', '10–24 people', '25–49 people'
   </section>
 
   {
-    configured && FORM.turnstileSiteKey && (
-      <script is:inline async defer src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>
+    configured && FORM.hcaptchaSiteKey && (
+      <script is:inline async defer src="https://js.hcaptcha.com/1/api.js"></script>
     )
   }
 </BaseLayout>

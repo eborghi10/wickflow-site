@@ -31,14 +31,16 @@ export const SITE = {
  * .env locally and as repository *variables* in GitHub Actions.
  *
  * Anti-bot is two-layered:
- *   1. Cloudflare Turnstile — must be verified server-side by Web3Forms.
- *      Enable Turnstile in your Web3Forms dashboard or the token is decorative.
+ *   1. hCaptcha — must be verified server-side by Web3Forms. Enable hCaptcha in
+ *      the Web3Forms dashboard and register the secret key there, or the token
+ *      is never validated and provides no protection.
+ *      (Web3Forms supports Turnstile only on paid plans; hCaptcha is free.)
  *   2. A honeypot field named `botcheck`, which Web3Forms rejects natively.
  */
 export const FORM = {
   endpoint: 'https://api.web3forms.com/submit',
   accessKey: import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '',
-  turnstileSiteKey: import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? ''
+  hcaptchaSiteKey: import.meta.env.PUBLIC_HCAPTCHA_SITE_KEY ?? ''
 } as const;
 
 export const NAV = [

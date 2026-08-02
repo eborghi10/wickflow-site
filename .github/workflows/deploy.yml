@@ -35,7 +35,7 @@ jobs:
           # not secrets. The build still succeeds if they are unset — the
           # contact page then shows a mailto fallback instead of the form.
           PUBLIC_WEB3FORMS_KEY: ${{ vars.PUBLIC_WEB3FORMS_KEY }}
-          PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
+          PUBLIC_HCAPTCHA_SITE_KEY: ${{ vars.PUBLIC_HCAPTCHA_SITE_KEY }}
 
       - uses: actions/upload-pages-artifact@v3
         with:
