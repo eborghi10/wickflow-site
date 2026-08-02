@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://eborghi10.github.io/wickflow-site/sitemap-index.xml

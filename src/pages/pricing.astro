@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PricingTable from '../components/PricingTable.astro';
+import CTA from '../components/CTA.astro';
+import { SITE, ADD_ONS } from '../consts';
+---
+
+<BaseLayout
+  title="Pricing"
+  description={`${SITE.name} pricing — a free tier for solo makers, then $59/mo. Optional add-ons for Shopify, WooCommerce, Xero and QuickBooks.`}
+>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Pricing</p>
+        <h1>Pay for the size of your operation, not per seat</h1>
+        <p class="lede">
+          Every tier includes unlimited bills of materials, purchase orders and production
+          builds. The free tier has no time limit.
+        </p>
+      </div>
+
+      <PricingTable />
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Add-ons</p>
+        <h2>Optional modules, billed separately</h2>
+        <p class="lede">
+          We build and support every add-on in-house. There is no third-party marketplace to
+          gamble on.
+        </p>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Add-on</th>
+              <th scope="col">Price</th>
+              <th scope="col">Minimum tier</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              ADD_ONS.map((addOn) => (
+                <tr>
+                  <th scope="row">{addOn.name}</th>
+                  <td>${addOn.price}/mo</td>
+                  <td>{addOn.minimumTier}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <CTA
+    heading="Not sure which tier fits?"
+    body="Start on the free tier. Upgrade when you add a third person or pass 50 SKUs — whichever comes first."
+  />
+</BaseLayout>
+
+<style>
+  .table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--paper);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 480px;
+  }
+
+  th,
+  td {
+    text-align: left;
+    padding: 0.9rem 1.25rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.95rem;
+  }
+
+  thead th {
+    font-size: 0.78rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  tbody tr:last-child th,
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  tbody th {
+    font-weight: 650;
+  }
+
+  td {
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+</style>

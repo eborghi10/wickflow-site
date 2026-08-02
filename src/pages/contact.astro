@@ -1,0 +1,272 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, FORM, url } from '../consts';
+
+// Without an access key the form would POST into the void, so render a notice
+// instead of a form that silently fails.
+const configured = FORM.accessKey.length > 0;
+
+// Used only by the no-JavaScript fallback path.
+const redirectTo = new URL(url('/thanks/'), Astro.site).href;
+
+const teamSizes = ['Just me', '2–9 people', '10–24 people', '25–49 people', '50+ people'];
+---
+
+<BaseLayout
+  title="Request a demo"
+  description={`Request a 30-minute walkthrough of ${SITE.name} against your own bill of materials.`}
+>
+  <section class="section">
+    <div class="wrap layout">
+      <div class="intro">
+        <p class="eyebrow">Request a demo</p>
+        <h1>See it against your own materials</h1>
+        <p class="lede">
+          Send us one product and its bill of materials. We will walk you through stock,
+          purchasing and a production build using your data, not a canned dataset.
+        </p>
+        <ul class="ticks">
+          <li>30 minutes, screen-shared, no slide deck</li>
+          <li>We tell you if it is a poor fit</li>
+          <li>No sales sequence afterwards</li>
+        </ul>
+      </div>
+
+      {
+        configured ? (
+          <form id="demo-form" class="card form" method="POST" action={FORM.endpoint}>
+            <input type="hidden" name="access_key" value={FORM.accessKey} />
+
+            {/* Subject and sender name are deliberately NOT sent here. Fields
+                posted by the form override the Web3Forms dashboard settings,
+                so leaving them out lets those be changed without a redeploy.
+                `redirect` stays, because it must track the deployed base path. */}
+            <input type="hidden" name="redirect" value={redirectTo} />
+
+            {/* Honeypot. Hidden from people, tempting to bots. Web3Forms drops
+                any submission where this is filled in. */}
+            <input
+              type="checkbox"
+              name="botcheck"
+              class="honeypot"
+              tabindex="-1"
+              autocomplete="off"
+              aria-hidden="true"
+            />
+
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" required autocomplete="name" />
+            </div>
+
+            <div class="field">
+              <label for="email">Work email</label>
+              <input id="email" name="email" type="email" required autocomplete="email" />
+            </div>
+
+            <div class="field">
+              <label for="company">Company</label>
+              <input id="company" name="company" type="text" required autocomplete="organization" />
+            </div>
+
+            <div class="field">
+              <label for="team_size">Team size</label>
+              <select id="team_size" name="team_size">
+                {teamSizes.map((size) => (
+                  <option value={size}>{size}</option>
+                ))}
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="message">What do you make?</label>
+              <textarea id="message" name="message" rows="4" required></textarea>
+              <p class="hint">
+                A sentence is plenty. Mention how many materials a typical product uses.
+              </p>
+            </div>
+
+            <div class="h-captcha" data-sitekey={FORM.hcaptchaSiteKey}></div>
+
+            <button class="btn btn--primary submit" type="submit">Request a demo</button>
+
+            <p id="form-status" class="status" role="status" aria-live="polite"></p>
+
+            <p class="hint">
+              We use your details only to arrange the demo. See how we handle data in our
+              privacy policy.
+            </p>
+          </form>
+        ) : (
+          <div class="card form">
+            <h2>Form not configured yet</h2>
+            <p>
+              Set <code>PUBLIC_WEB3FORMS_KEY</code> to enable this form. Until then, email
+              us directly.
+            </p>
+            <a class="btn btn--primary" href={`mailto:${SITE.contactEmail}`}>
+              {SITE.contactEmail}
+            </a>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  {
+    configured && (
+      <script is:inline async defer src="https://js.hcaptcha.com/1/api.js"></script>
+    )
+  }
+</BaseLayout>
+
+<script>
+  // Progressive enhancement. Without JS the form still POSTs natively and
+  // Web3Forms redirects to /thanks/.
+  const form = document.querySelector<HTMLFormElement>('#demo-form');
+  const status = document.querySelector<HTMLParagraphElement>('#form-status');
+  const submit = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+  form?.addEventListener('submit', async (event) => {
+    if (!status || !submit) return;
+    event.preventDefault();
+
+    // hCaptcha injects this textarea. Web3Forms rejects an unsolved captcha
+    // anyway, but failing here gives a clearer message than a generic error.
+    const captcha = form.querySelector<HTMLTextAreaElement>('textarea[name="h-captcha-response"]');
+    if (captcha && !captcha.value) {
+      status.textContent = 'Please complete the captcha first.';
+      status.className = 'status status--error';
+      return;
+    }
+
+    submit.disabled = true;
+    status.textContent = 'Sending…';
+    status.className = 'status';
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(form)
+      });
+      const result = await response.json();
+
+      if (response.ok && result.success) {
+        form.reset();
+        status.textContent = 'Thanks — we will be in touch within one working day.';
+        status.className = 'status status--ok';
+      } else {
+        status.textContent =
+          result.message ?? 'Something went wrong. Please email us instead.';
+        status.className = 'status status--error';
+        submit.disabled = false;
+      }
+    } catch {
+      status.textContent = 'Network error. Please email us instead.';
+      status.className = 'status status--error';
+      submit.disabled = false;
+    }
+  });
+</script>
+
+<style>
+  .layout {
+    display: grid;
+    gap: 3rem;
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  @media (min-width: 900px) {
+    .layout {
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+  }
+
+  .intro .ticks {
+    margin-top: 1.5rem;
+  }
+
+  .form {
+    display: grid;
+    gap: 1.1rem;
+  }
+
+  .field {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  label {
+    font-size: 0.9rem;
+    font-weight: 650;
+  }
+
+  input[type='text'],
+  input[type='email'],
+  select,
+  textarea {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.95rem;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    border-color: var(--accent);
+  }
+
+  .honeypot {
+    position: absolute;
+    left: -9999px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .hint {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--ink-3);
+  }
+
+  .submit {
+    justify-self: start;
+  }
+
+  .status:empty {
+    display: none;
+  }
+
+  .status {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .status--ok {
+    color: #15803d;
+  }
+
+  .status--error {
+    color: #b91c1c;
+  }
+
+  code {
+    background: var(--paper-3);
+    padding: 0.1rem 0.3rem;
+    border-radius: 4px;
+    font-size: 0.85em;
+  }
+</style>

@@ -1,0 +1,200 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FeatureGrid from '../components/FeatureGrid.astro';
+import CTA from '../components/CTA.astro';
+import { SITE, FEATURES, COMPETITORS, url } from '../consts';
+
+const problems = [
+  'A production run stops because you ran out of wicks nobody reordered.',
+  'A customer reports a quality issue and you cannot trace which batch it came from.',
+  'You reorder something that is already on an open purchase order.',
+  'Nobody knows how many units you could ship this week without counting shelves.'
+];
+---
+
+<BaseLayout>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Inventory &amp; procurement for small manufacturers</p>
+      <h1>Stop guessing what you can build.</h1>
+      <p class="lede hero__lede">
+        {SITE.name} tracks raw materials, multi-level bills of materials and purchase orders,
+        so a missing component never halts a production run again.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href={url('/contact/')}>Request a demo</a>
+        <a class="btn btn--ghost" href={url('/pricing/')}>See pricing</a>
+      </div>
+      <p class="hero__note">Free forever for 2 users and 50 SKUs. No credit card required.</p>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The problem</p>
+        <h2>Spreadsheets stop working the moment you have a recipe</h2>
+        <p class="lede">
+          The minute a finished product is assembled from several materials, a spreadsheet
+          cannot answer the only question that matters: what can we make right now?
+        </p>
+      </div>
+      <ul class="problems">
+        {problems.map((problem) => <li>{problem}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">What you get</p>
+        <h2>Manufacturing depth, without the enterprise price tag</h2>
+      </div>
+      <FeatureGrid features={FEATURES} />
+      <p class="more">
+        <a href={url('/features/')}>See every feature in detail →</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How we compare</p>
+        <h2>Priced for a workshop, built for a factory</h2>
+        <p class="lede">
+          {SITE.name} sits between budget maker tools that lack real manufacturing features and
+          enterprise MRP systems that cost more than your rent.
+        </p>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <caption class="visually-hidden">Comparison of {SITE.name} against alternatives</caption>
+          <thead>
+            <tr>
+              <th scope="col">Product</th>
+              <th scope="col">Entry price</th>
+              <th scope="col">Trade-off</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="is-us">
+              <th scope="row">{SITE.name}</th>
+              <td>$0, then $59/mo</td>
+              <td>Multi-level BOM, PO lifecycle and API from the entry tier.</td>
+            </tr>
+            {
+              COMPETITORS.map((competitor) => (
+                <tr>
+                  <th scope="row">{competitor.name}</th>
+                  <td>{competitor.entryPrice}</td>
+                  <td>{competitor.note}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: clamp(4rem, 10vw, 7rem);
+    background:
+      radial-gradient(60ch 40ch at 12% -10%, var(--accent-soft), transparent 70%),
+      var(--paper);
+  }
+
+  .hero h1 {
+    max-width: 18ch;
+  }
+
+  .hero__lede {
+    margin-bottom: 2rem;
+  }
+
+  .hero__note {
+    margin-top: 1rem;
+    font-size: 0.875rem;
+    color: var(--ink-3);
+  }
+
+  .problems {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .problems li {
+    padding: 1.25rem 1.25rem 1.25rem 1.5rem;
+    border-left: 3px solid var(--accent);
+    background: var(--paper);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    color: var(--ink-2);
+  }
+
+  .more {
+    margin-top: 2rem;
+    font-weight: 600;
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--paper);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 560px;
+  }
+
+  th,
+  td {
+    text-align: left;
+    padding: 0.9rem 1.25rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.95rem;
+    vertical-align: top;
+  }
+
+  thead th {
+    font-size: 0.78rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  tbody tr:last-child th,
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  tbody th {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  td {
+    color: var(--ink-2);
+  }
+
+  .is-us {
+    background: var(--accent-soft);
+  }
+
+  .is-us th {
+    color: var(--accent-ink);
+  }
+</style>

@@ -1,0 +1,173 @@
+---
+import { TIERS, url } from '../consts';
+---
+
+<div class="billing" role="group" aria-label="Billing period">
+  <button type="button" class="billing__opt is-active" data-period="monthly" aria-pressed="true">
+    Monthly
+  </button>
+  <button type="button" class="billing__opt" data-period="annual" aria-pressed="false">
+    Annual <span class="save">2 months free</span>
+  </button>
+</div>
+
+<ul class="grid tiers">
+  {
+    TIERS.map((tier) => (
+      <li class:list={['card', 'tier', { 'tier--featured': tier.featured }]}>
+        {tier.featured && <p class="badge">Most popular</p>}
+
+        <h3>{tier.name}</h3>
+
+        <p class="price">
+          {tier.monthly === null ? (
+            <span class="price__custom">Custom</span>
+          ) : (
+            <>
+              <span class="price__amount" data-monthly={tier.monthly} data-annual={tier.annualMonthly}>
+                ${tier.monthly}
+              </span>
+              <span class="price__unit">/mo</span>
+            </>
+          )}
+        </p>
+
+        <p class="blurb">{tier.blurb}</p>
+
+        <a
+          class:list={['btn', tier.featured ? 'btn--primary' : 'btn--ghost', 'tier__cta']}
+          href={url('/contact/')}
+        >
+          {tier.cta}
+        </a>
+
+        <ul class="ticks">
+          {tier.highlights.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </li>
+    ))
+  }
+</ul>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.billing__opt');
+  const amounts = document.querySelectorAll<HTMLElement>('.price__amount');
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const period = button.dataset.period;
+      if (!period) return;
+
+      buttons.forEach((other) => {
+        const active = other === button;
+        other.classList.toggle('is-active', active);
+        other.setAttribute('aria-pressed', String(active));
+      });
+
+      amounts.forEach((amount) => {
+        const value = period === 'annual' ? amount.dataset.annual : amount.dataset.monthly;
+        if (value !== undefined) amount.textContent = `$${value}`;
+      });
+    });
+  });
+</script>
+
+<style>
+  .billing {
+    display: inline-flex;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    margin-bottom: 2rem;
+    background: var(--paper-3);
+    border-radius: 999px;
+  }
+
+  .billing__opt {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 1rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink-2);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .billing__opt.is-active {
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+  }
+
+  .save {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .tiers {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    align-items: start;
+  }
+
+  .tier {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .tier--featured {
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+  }
+
+  .badge {
+    position: absolute;
+    top: -0.75rem;
+    left: 1.5rem;
+    margin: 0;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .price {
+    margin: 0.25rem 0 0.75rem;
+  }
+
+  .price__amount,
+  .price__custom {
+    font-size: 2.25rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .price__unit {
+    color: var(--ink-3);
+    font-size: 0.95rem;
+  }
+
+  .blurb {
+    color: var(--ink-2);
+    font-size: 0.95rem;
+    min-height: 3rem;
+  }
+
+  .tier__cta {
+    width: 100%;
+    margin-bottom: 1.25rem;
+  }
+</style>

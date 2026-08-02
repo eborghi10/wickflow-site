@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../consts';
+---
+
+<BaseLayout title="Thanks" description="Your demo request has been received.">
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Received</p>
+      <h1>Thanks — we have your request</h1>
+      <p class="lede">
+        We will be in touch within one working day to arrange a time. If it is urgent,
+        reply to the confirmation email and say so.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href={url('/')}>Back to home</a>
+        <a class="btn btn--ghost" href={url('/features/')}>Browse features</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

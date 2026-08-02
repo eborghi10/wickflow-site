@@ -1,0 +1,85 @@
+---
+import { SITE, NAV, url } from '../consts';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div>
+      <p class="brand">{SITE.name}</p>
+      <p class="muted">{SITE.tagline}</p>
+    </div>
+
+    <nav aria-label="Footer">
+      <ul>
+        {NAV.map((item) => <li><a href={url(item.href)}>{item.label}</a></li>)}
+        <li><a href={`mailto:${SITE.contactEmail}`}>Email us</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="wrap legal">
+    <p class="muted">© {year} {SITE.name}. All rights reserved.</p>
+    <p class="muted">
+      Built on <a href="https://inventree.org" rel="noopener noreferrer">InvenTree</a>, which is
+      MIT licensed. {SITE.name} is not affiliated with or endorsed by the InvenTree project.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line);
+    background: var(--paper-2);
+    padding-block: 3rem 2rem;
+  }
+
+  .cols {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .brand {
+    font-weight: 800;
+    margin: 0 0 0.25rem;
+  }
+
+  .muted {
+    color: var(--ink-3);
+    font-size: 0.9rem;
+    margin: 0;
+    max-width: 46ch;
+  }
+
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  nav a {
+    color: var(--ink-2);
+    font-size: 0.9rem;
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+  }
+
+  .legal {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    display: grid;
+    gap: 0.4rem;
+  }
+</style>
