@@ -14,7 +14,7 @@ const year = new Date().getFullYear();
     <nav aria-label="Footer">
       <ul>
         {NAV.map((item) => <li><a href={url(item.href)}>{item.label}</a></li>)}
-        <li><a href={`mailto:${SITE.contactEmail}`}>Email us</a></li>
+        <li><a href={url('/contact/')}>Request a demo</a></li>
       </ul>
     </nav>
   </div>
