@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FeatureGrid from '../components/FeatureGrid.astro';
+import CTA from '../components/CTA.astro';
+import { SITE, FEATURES } from '../consts';
+---
+
+<BaseLayout
+  title="Features"
+  description={`Everything ${SITE.name} does: stock tracking, multi-level BOMs, purchase orders, production builds, integrations and a documented REST API.`}
+>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Features</p>
+        <h1>Everything you need to run a small production line</h1>
+        <p class="lede">
+          No modules to buy before the basics work. Stock, recipes, purchasing and production
+          are all in the box.
+        </p>
+      </div>
+
+      <FeatureGrid features={FEATURES} detailed />
+    </div>
+  </section>
+
+  <CTA
+    heading="See it against your own bill of materials"
+    body="Load one real product and its materials. You will know within ten minutes whether it fits."
+  />
+</BaseLayout>
