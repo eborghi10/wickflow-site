@@ -36,8 +36,11 @@ const teamSizes = ['Just me', '2–9 people', '10–24 people', '25–49 people'
         configured ? (
           <form id="demo-form" class="card form" method="POST" action={FORM.endpoint}>
             <input type="hidden" name="access_key" value={FORM.accessKey} />
-            <input type="hidden" name="subject" value={`Demo request — ${SITE.name}`} />
-            <input type="hidden" name="from_name" value={SITE.name} />
+
+            {/* Subject and sender name are deliberately NOT sent here. Fields
+                posted by the form override the Web3Forms dashboard settings,
+                so leaving them out lets those be changed without a redeploy.
+                `redirect` stays, because it must track the deployed base path. */}
             <input type="hidden" name="redirect" value={redirectTo} />
 
             {/* Honeypot. Hidden from people, tempting to bots. Web3Forms drops
