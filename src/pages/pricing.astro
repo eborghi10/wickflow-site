@@ -2,21 +2,22 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PricingTable from '../components/PricingTable.astro';
 import CTA from '../components/CTA.astro';
-import { SITE, ADD_ONS } from '../consts';
+import { SITE, INTEGRATIONS } from '../consts';
 ---
 
 <BaseLayout
   title="Pricing"
-  description={`${SITE.name} pricing — a free tier for solo makers, then $59/mo. Optional add-ons for Shopify, WooCommerce, Xero and QuickBooks.`}
+  description={`${SITE.name} pricing — self-hosted annual licence or managed cloud subscription. Every plan includes every feature.`}
 >
   <section class="section">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Pricing</p>
-        <h1>Pay for the size of your operation, not per seat</h1>
+        <h1>Choose where it runs, not which features you get</h1>
         <p class="lede">
-          Every tier includes unlimited bills of materials, purchase orders and production
-          builds. The free tier has no time limit.
+          Every plan includes every feature — unlimited users, SKUs, locations and bills
+          of materials. The only decisions are whether you host it yourself and how much
+          support you want.
         </p>
       </div>
 
@@ -27,11 +28,12 @@ import { SITE, ADD_ONS } from '../consts';
   <section class="section section--tint">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Add-ons</p>
-        <h2>Optional modules, billed separately</h2>
+        <p class="eyebrow">Integrations</p>
+        <h2>Connecting to your existing systems</h2>
         <p class="lede">
-          We build and support every add-on in-house. There is no third-party marketplace to
-          gamble on.
+          Integration work is quoted per project, because the effort depends entirely on
+          what you already run. We build and maintain every connector in-house — there is
+          no third-party marketplace to gamble on. Included on Enterprise.
         </p>
       </div>
 
@@ -39,18 +41,16 @@ import { SITE, ADD_ONS } from '../consts';
         <table>
           <thead>
             <tr>
-              <th scope="col">Add-on</th>
-              <th scope="col">Price</th>
-              <th scope="col">Minimum tier</th>
+              <th scope="col">Integration</th>
+              <th scope="col">What it does</th>
             </tr>
           </thead>
           <tbody>
             {
-              ADD_ONS.map((addOn) => (
+              INTEGRATIONS.map((integration) => (
                 <tr>
-                  <th scope="row">{addOn.name}</th>
-                  <td>${addOn.price}/mo</td>
-                  <td>{addOn.minimumTier}</td>
+                  <th scope="row">{integration.name}</th>
+                  <td>{integration.note}</td>
                 </tr>
               ))
             }
@@ -61,8 +61,8 @@ import { SITE, ADD_ONS } from '../consts';
   </section>
 
   <CTA
-    heading="Not sure which tier fits?"
-    body="Start on the free tier. Upgrade when you add a third person or pass 50 SKUs — whichever comes first."
+    heading="Not sure whether to self-host?"
+    body="Tell us what you run today and we will tell you which option makes sense — including when the answer is neither."
   />
 </BaseLayout>
 
@@ -106,6 +106,5 @@ import { SITE, ADD_ONS } from '../consts';
 
   td {
     color: var(--ink-2);
-    white-space: nowrap;
   }
 </style>

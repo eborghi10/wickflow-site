@@ -1,5 +1,5 @@
 ---
-import { SITE, url } from '../consts';
+import { url } from '../consts';
 
 interface Props {
   heading?: string;
@@ -8,7 +8,7 @@ interface Props {
 
 const {
   heading = 'Find out what you can actually build today',
-  body = 'A 30-minute walkthrough against your own bill of materials. No slide deck.'
+  body = 'A 30-minute walkthrough against your own products and materials. No slide deck.'
 } = Astro.props;
 ---
 
@@ -18,7 +18,6 @@ const {
     <p class="lede">{body}</p>
     <div class="btn-row">
       <a class="btn btn--primary" href={url('/contact/')}>Request a demo</a>
-      <a class="btn btn--ghost" href={`mailto:${SITE.contactEmail}`}>Email us</a>
     </div>
   </div>
 </section>

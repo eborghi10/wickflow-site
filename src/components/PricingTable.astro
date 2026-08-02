@@ -1,48 +1,31 @@
 ---
-import { TIERS, url } from '../consts';
+import { PLANS, url } from '../consts';
 ---
-
-<div class="billing" role="group" aria-label="Billing period">
-  <button type="button" class="billing__opt is-active" data-period="monthly" aria-pressed="true">
-    Monthly
-  </button>
-  <button type="button" class="billing__opt" data-period="annual" aria-pressed="false">
-    Annual <span class="save">2 months free</span>
-  </button>
-</div>
 
 <ul class="grid tiers">
   {
-    TIERS.map((tier) => (
-      <li class:list={['card', 'tier', { 'tier--featured': tier.featured }]}>
-        {tier.featured && <p class="badge">Most popular</p>}
+    PLANS.map((plan) => (
+      <li class:list={['card', 'tier', { 'tier--featured': plan.featured }]}>
+        {plan.featured && <p class="badge">Most popular</p>}
 
-        <h3>{tier.name}</h3>
+        <h3>{plan.name}</h3>
 
         <p class="price">
-          {tier.monthly === null ? (
-            <span class="price__custom">Custom</span>
-          ) : (
-            <>
-              <span class="price__amount" data-monthly={tier.monthly} data-annual={tier.annualMonthly}>
-                ${tier.monthly}
-              </span>
-              <span class="price__unit">/mo</span>
-            </>
-          )}
+          <span class="price__amount">{plan.price}</span>
+          {plan.cadence && <span class="price__unit">{plan.cadence}</span>}
         </p>
 
-        <p class="blurb">{tier.blurb}</p>
+        <p class="blurb">{plan.blurb}</p>
 
         <a
-          class:list={['btn', tier.featured ? 'btn--primary' : 'btn--ghost', 'tier__cta']}
+          class:list={['btn', plan.featured ? 'btn--primary' : 'btn--ghost', 'tier__cta']}
           href={url('/contact/')}
         >
-          {tier.cta}
+          {plan.cta}
         </a>
 
         <ul class="ticks">
-          {tier.highlights.map((item) => (
+          {plan.highlights.map((item) => (
             <li>{item}</li>
           ))}
         </ul>
@@ -51,66 +34,7 @@ import { TIERS, url } from '../consts';
   }
 </ul>
 
-<script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>('.billing__opt');
-  const amounts = document.querySelectorAll<HTMLElement>('.price__amount');
-
-  buttons.forEach((button) => {
-    button.addEventListener('click', () => {
-      const period = button.dataset.period;
-      if (!period) return;
-
-      buttons.forEach((other) => {
-        const active = other === button;
-        other.classList.toggle('is-active', active);
-        other.setAttribute('aria-pressed', String(active));
-      });
-
-      amounts.forEach((amount) => {
-        const value = period === 'annual' ? amount.dataset.annual : amount.dataset.monthly;
-        if (value !== undefined) amount.textContent = `$${value}`;
-      });
-    });
-  });
-</script>
-
 <style>
-  .billing {
-    display: inline-flex;
-    gap: 0.25rem;
-    padding: 0.25rem;
-    margin-bottom: 2rem;
-    background: var(--paper-3);
-    border-radius: 999px;
-  }
-
-  .billing__opt {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.45rem 1rem;
-    border: 0;
-    border-radius: 999px;
-    background: transparent;
-    color: var(--ink-2);
-    font: inherit;
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .billing__opt.is-active {
-    background: var(--paper);
-    color: var(--ink);
-    box-shadow: var(--shadow);
-  }
-
-  .save {
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: var(--accent);
-  }
-
   .tiers {
     list-style: none;
     margin: 0;
@@ -158,6 +82,7 @@ import { TIERS, url } from '../consts';
   .price__unit {
     color: var(--ink-3);
     font-size: 0.95rem;
+    margin-left: 0.25rem;
   }
 
   .blurb {

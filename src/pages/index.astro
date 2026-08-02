@@ -25,7 +25,7 @@ const problems = [
         <a class="btn btn--primary" href={url('/contact/')}>Request a demo</a>
         <a class="btn btn--ghost" href={url('/pricing/')}>See pricing</a>
       </div>
-      <p class="hero__note">Free forever for 2 users and 50 SKUs. No credit card required.</p>
+      <p class="hero__note">Self-hosted or hosted by us. Your data, your choice.</p>
     </div>
   </section>
 
@@ -64,8 +64,9 @@ const problems = [
         <p class="eyebrow">How we compare</p>
         <h2>Priced for a workshop, built for a factory</h2>
         <p class="lede">
-          {SITE.name} sits between budget maker tools that lack real manufacturing features and
-          enterprise MRP systems that cost more than your rent.
+          Most tools in this space either lack real manufacturing features or charge per
+          seat until the bill outgrows the problem. And none of them let you keep the whole
+          thing on your own hardware.
         </p>
       </div>
 
@@ -82,8 +83,8 @@ const problems = [
           <tbody>
             <tr class="is-us">
               <th scope="row">{SITE.name}</th>
-              <td>$0, then $59/mo</td>
-              <td>Multi-level BOM, PO lifecycle and API from the entry tier.</td>
+              <td>$490/yr self-hosted</td>
+              <td>Every feature in every plan. Self-host it, or let us run it for you.</td>
             </tr>
             {
               COMPETITORS.map((competitor) => (
