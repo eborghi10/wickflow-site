@@ -24,23 +24,32 @@ export const SITE = {
 } as const;
 
 /**
+ * hCaptcha site key belonging to Web3Forms.
+ *
+ * This is not a placeholder and not a mistake: on Web3Forms free plans you MUST
+ * use their shared site key, because they hold the matching secret and perform
+ * the siteverify call. That is also why there is no secret to configure
+ * anywhere. Supplying your own key only works on a paid plan.
+ * https://docs.web3forms.com/getting-started/customizations/spam-protection/hcaptcha
+ */
+const WEB3FORMS_HCAPTCHA_SITE_KEY = '50b2fe65-b00b-4b9e-ad62-3ba471098be2';
+
+/**
  * Demo-request form configuration.
  *
- * Both keys are public by design (they are visible in page source), but they
- * are read from env so no placeholder key is ever committed. Set them in
- * .env locally and as repository *variables* in GitHub Actions.
+ * The access key is public by design (it is visible in page source) but is read
+ * from env so the repo does not ship a key tied to someone else's account. Set
+ * it in .env locally and as a repository *variable* in GitHub Actions.
  *
  * Anti-bot is two-layered:
- *   1. hCaptcha — must be verified server-side by Web3Forms. Enable hCaptcha in
- *      the Web3Forms dashboard and register the secret key there, or the token
- *      is never validated and provides no protection.
- *      (Web3Forms supports Turnstile only on paid plans; hCaptcha is free.)
+ *   1. hCaptcha — Web3Forms verifies the `h-captcha-response` token server-side
+ *      once hCaptcha is selected under Security Settings in their dashboard.
  *   2. A honeypot field named `botcheck`, which Web3Forms rejects natively.
  */
 export const FORM = {
   endpoint: 'https://api.web3forms.com/submit',
   accessKey: import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '',
-  hcaptchaSiteKey: import.meta.env.PUBLIC_HCAPTCHA_SITE_KEY ?? ''
+  hcaptchaSiteKey: WEB3FORMS_HCAPTCHA_SITE_KEY
 } as const;
 
 export const NAV = [

@@ -30,12 +30,11 @@ jobs:
 
       - run: npm run build
         env:
-          # Repository variables (Settings → Secrets and variables → Actions →
-          # Variables). Both are public keys, so variables are correct here,
-          # not secrets. The build still succeeds if they are unset — the
-          # contact page then shows a mailto fallback instead of the form.
+          # Repository variable (Settings → Secrets and variables → Actions →
+          # Variables). It is a public key, so a variable is correct here, not a
+          # secret. The build still succeeds if unset — the contact page then
+          # shows a mailto fallback instead of the form.
           PUBLIC_WEB3FORMS_KEY: ${{ vars.PUBLIC_WEB3FORMS_KEY }}
-          PUBLIC_HCAPTCHA_SITE_KEY: ${{ vars.PUBLIC_HCAPTCHA_SITE_KEY }}
 
       - uses: actions/upload-pages-artifact@v3
         with:

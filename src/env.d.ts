@@ -2,7 +2,6 @@
 
 interface ImportMetaEnv {
   readonly PUBLIC_WEB3FORMS_KEY?: string;
-  readonly PUBLIC_HCAPTCHA_SITE_KEY?: string;
 }
 
 interface ImportMeta {

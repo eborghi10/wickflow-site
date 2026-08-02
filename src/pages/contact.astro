@@ -86,9 +86,7 @@ const teamSizes = ['Just me', '2–9 people', '10–24 people', '25–49 people'
               </p>
             </div>
 
-            {FORM.hcaptchaSiteKey && (
-              <div class="h-captcha" data-sitekey={FORM.hcaptchaSiteKey} data-captcha="true"></div>
-            )}
+            <div class="h-captcha" data-sitekey={FORM.hcaptchaSiteKey}></div>
 
             <button class="btn btn--primary submit" type="submit">Request a demo</button>
 
@@ -103,8 +101,7 @@ const teamSizes = ['Just me', '2–9 people', '10–24 people', '25–49 people'
           <div class="card form">
             <h2>Form not configured yet</h2>
             <p>
-              Set <code>PUBLIC_WEB3FORMS_KEY</code> (and optionally
-              <code>PUBLIC_HCAPTCHA_SITE_KEY</code>) to enable this form. Until then, email
+              Set <code>PUBLIC_WEB3FORMS_KEY</code> to enable this form. Until then, email
               us directly.
             </p>
             <a class="btn btn--primary" href={`mailto:${SITE.contactEmail}`}>
@@ -117,7 +114,7 @@ const teamSizes = ['Just me', '2–9 people', '10–24 people', '25–49 people'
   </section>
 
   {
-    configured && FORM.hcaptchaSiteKey && (
+    configured && (
       <script is:inline async defer src="https://js.hcaptcha.com/1/api.js"></script>
     )
   }
@@ -133,6 +130,15 @@ const teamSizes = ['Just me', '2–9 people', '10–24 people', '25–49 people'
   form?.addEventListener('submit', async (event) => {
     if (!status || !submit) return;
     event.preventDefault();
+
+    // hCaptcha injects this textarea. Web3Forms rejects an unsolved captcha
+    // anyway, but failing here gives a clearer message than a generic error.
+    const captcha = form.querySelector<HTMLTextAreaElement>('textarea[name="h-captcha-response"]');
+    if (captcha && !captcha.value) {
+      status.textContent = 'Please complete the captcha first.';
+      status.className = 'status status--error';
+      return;
+    }
 
     submit.disabled = true;
     status.textContent = 'Sending…';

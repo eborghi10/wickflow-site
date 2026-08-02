@@ -54,22 +54,24 @@ Anti-bot is two layers:
 | Layer | Mechanism | Notes |
 | --- | --- | --- |
 | Honeypot | Hidden `botcheck` checkbox | Rejected natively by Web3Forms. Catches naive bots. |
-| CAPTCHA | [hCaptcha](https://www.hcaptcha.com) | Free tier. Web3Forms supports Cloudflare Turnstile only on paid plans. |
+| CAPTCHA | hCaptcha | Free tier. Web3Forms supports reCAPTCHA and Cloudflare Turnstile only on paid plans. |
 
-> **hCaptcha is decorative until you enable it server-side.** The widget produces an
-> `h-captcha-response` token, but a token nobody validates proves nothing. Enable
-> hCaptcha **in the Web3Forms dashboard** and register your hCaptcha *secret* key
-> there, so Web3Forms validates the token before forwarding the message.
+**Do not create your own hCaptcha account.** On Web3Forms free plans you must use
+*their* shared site key — hardcoded as `WEB3FORMS_HCAPTCHA_SITE_KEY` in
+`src/consts.ts` — because they hold the matching secret and run the `siteverify`
+call. That is why no secret is configured anywhere. Supplying your own key pair only
+works on a paid plan.
+[Docs](https://docs.web3forms.com/getting-started/customizations/spam-protection/hcaptcha)
 
-Set both public keys as repository **variables** — not secrets; they are public by
-design and appear in page source. Settings → Secrets and variables → Actions →
+Verification is activated by selecting **hCaptcha** under Security Settings in the
+Web3Forms dashboard. Until that is set, the widget renders but the token is never
+checked.
+
+Set the access key as a repository **variable** — not a secret; it is public by
+design and appears in page source. Settings → Secrets and variables → Actions →
 Variables:
 
 - `PUBLIC_WEB3FORMS_KEY`
-- `PUBLIC_HCAPTCHA_SITE_KEY`
-
-The hCaptcha **secret** key belongs only in the Web3Forms dashboard, never in this
-repo.
 
 If `PUBLIC_WEB3FORMS_KEY` is unset the build still succeeds and `/contact/` renders a
 mailto fallback instead of a broken form.
