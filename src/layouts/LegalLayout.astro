@@ -1,0 +1,106 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  updated: string;
+  /** Set to false once a qualified lawyer has reviewed the text. */
+  draft?: boolean;
+}
+
+const { title, description, updated, draft = true } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="section">
+    <div class="wrap narrow">
+      <p class="eyebrow">Legal</p>
+      <h1>{title}</h1>
+      <p class="updated">Last updated {updated}</p>
+
+      {
+        draft && (
+          <p class="notice">
+            <strong>Draft pending legal review.</strong> This document is a starting point
+            prepared in-house. It has not been reviewed by a lawyer qualified in New
+            Zealand, Argentina or the EU. Remove this notice once it has.
+          </p>
+        )
+      }
+
+      <div class="prose">
+        <slot />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .narrow {
+    max-width: 74ch;
+  }
+
+  .updated {
+    color: var(--ink-3);
+    font-size: 0.9rem;
+  }
+
+  .notice {
+    padding: 1rem 1.25rem;
+    margin-bottom: 2.5rem;
+    border-left: 3px solid var(--accent);
+    background: var(--accent-soft);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    font-size: 0.92rem;
+    color: var(--ink-2);
+  }
+
+  .prose :global(h2) {
+    font-size: 1.3rem;
+    margin-top: 2.5rem;
+  }
+
+  .prose :global(h3) {
+    font-size: 1.05rem;
+    margin-top: 1.75rem;
+  }
+
+  .prose :global(p),
+  .prose :global(li) {
+    color: var(--ink-2);
+  }
+
+  .prose :global(ul) {
+    padding-left: 1.15rem;
+  }
+
+  .prose :global(li) {
+    margin-bottom: 0.4rem;
+  }
+
+  .prose :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.25rem 0;
+    font-size: 0.92rem;
+  }
+
+  .prose :global(th),
+  .prose :global(td) {
+    text-align: left;
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  .prose :global(th) {
+    font-weight: 650;
+  }
+
+  .prose :global(mark) {
+    background: #fde68a;
+    padding: 0.05em 0.25em;
+    border-radius: 3px;
+  }
+</style>
