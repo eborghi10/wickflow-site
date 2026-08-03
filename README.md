@@ -96,9 +96,11 @@ Pricing figures mirror `docs/PRD.md` §8 in the product repo. Keep them in sync.
 
 Not built on this site yet:
 
-- [ ] Terms of Service and Privacy Policy pages — the contact form references a
-      privacy policy that does not exist, and PRD §10.5 requires both in every target
-      market
+- [ ] Legal pages exist at `/privacy/` and `/terms/` but are **unreviewed drafts** and
+      contain `[BRACKETED]` placeholders (entity name, registered address, contact email,
+      currency, liability cap, governing law). A visible "pending legal review" banner is
+      rendered by `LegalLayout`; pass `draft={false}` to remove it once a lawyer has
+      signed off. PRD section 10.6 has this as an action item.
 - [ ] Product screenshots — every feature card is text only
 - [ ] Blog and case studies (PRD §5.2.7)
 - [ ] Analytics

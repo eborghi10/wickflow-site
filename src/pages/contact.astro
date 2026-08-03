@@ -107,8 +107,8 @@ const teamSizes = ['Just me', '2–9 people', '10–24 people', '25–49 people'
             <p id="form-status" class="status" role="status" aria-live="polite"></p>
 
             <p class="hint">
-              We use your details only to arrange the demo. See how we handle data in our
-              privacy policy.
+              We use your details only to arrange the demo. See our
+              <a href={url('/privacy/')}>privacy policy</a> for how we handle them.
             </p>
           </form>
         ) : (
@@ -125,7 +125,17 @@ const teamSizes = ['Just me', '2–9 people', '10–24 people', '25–49 people'
 
   {
     configured && (
-      <script is:inline async defer src="https://js.hcaptcha.com/1/api.js"></script>
+      /* recaptchacompat=off is required, not cosmetic. Left on (the default),
+         hCaptcha installs a window.grecaptcha shim and also submits a
+         g-recaptcha-response field. Web3Forms sees that and rejects the
+         submission with "You are trying to use a Pro feature, Please Upgrade
+         to use reCaptcha." https://docs.hcaptcha.com/configuration */
+      <script
+        is:inline
+        async
+        defer
+        src="https://js.hcaptcha.com/1/api.js?recaptchacompat=off"
+      ></script>
     )
   }
 </BaseLayout>

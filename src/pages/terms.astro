@@ -1,0 +1,116 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { SITE, url } from '../consts';
+---
+
+<LegalLayout
+  title="Terms of Service"
+  description={`The terms governing use of the ${SITE.name} website.`}
+  updated="3 August 2026"
+>
+  <p>
+    These terms govern your use of this website. They are not the terms under which the
+    {SITE.name} software is licensed or supplied — those are agreed separately in writing
+    before any purchase.
+  </p>
+
+  <h2>1. Agreement</h2>
+  <p>
+    By using this website you accept these terms. If you do not accept them, please stop
+    using the site. The site is operated by <mark>[LEGAL ENTITY NAME]</mark>
+    (&ldquo;we&rdquo;, &ldquo;us&rdquo;).
+  </p>
+
+  <h2>2. What this site is</h2>
+  <p>
+    This site describes our product and lets you request a demonstration. Nothing on it is
+    an offer capable of acceptance, and submitting the demo form does not create a
+    contract or oblige us to supply anything.
+  </p>
+
+  <h2>3. Pricing information</h2>
+  <p>
+    Prices shown are indicative, exclusive of GST, VAT and any other applicable tax, and
+    may change without notice. Currency is <mark>[CURRENCY]</mark>. A binding price is only
+    the one set out in a written quote or order form signed by us.
+  </p>
+
+  <h2>4. Acceptable use</h2>
+  <p>You agree not to:</p>
+  <ul>
+    <li>submit false information, or another person's details without their consent;</li>
+    <li>use the demo form to send unsolicited commercial messages;</li>
+    <li>attempt to circumvent the anti-spam measures protecting the form;</li>
+    <li>probe, scan or test the security of the site, or disrupt its operation;</li>
+    <li>scrape or systematically extract content except as a search engine would.</li>
+  </ul>
+
+  <h2>5. Intellectual property</h2>
+  <p>
+    The content, design and trade marks on this site belong to us or our licensors. You
+    may view and print pages for your own evaluation, but you may not reproduce them
+    commercially without our written permission.
+  </p>
+  <p>
+    The {SITE.name} product is built on
+    <a href="https://inventree.org" rel="noopener noreferrer">InvenTree</a>, which is
+    distributed under the MIT Licence. The MIT copyright and permission notice is retained
+    in every distributed copy. We are not affiliated with, endorsed by, or sponsored by
+    the InvenTree project.
+  </p>
+
+  <h2>6. Third-party links and services</h2>
+  <p>
+    The site links to and relies on services operated by others, including Web3Forms,
+    hCaptcha and GitHub. We are not responsible for their content, availability or
+    practices.
+  </p>
+
+  <h2>7. Availability</h2>
+  <p>
+    We provide this site on an &ldquo;as is&rdquo; and &ldquo;as available&rdquo; basis.
+    We do not warrant that it will be uninterrupted, error-free, or that the information on
+    it is complete or current. We may change or withdraw any part of it at any time.
+  </p>
+
+  <h2>8. Liability</h2>
+  <p>
+    To the extent permitted by law, we exclude all warranties not expressly stated here,
+    and we are not liable for indirect or consequential loss, or for loss of profit,
+    revenue, data or business, arising from your use of this site. Where we are liable,
+    our total liability in connection with the site is limited to
+    <mark>[NZD 100]</mark>.
+  </p>
+  <p>
+    Nothing in these terms limits your rights under the New Zealand Consumer Guarantees
+    Act 1993 or Fair Trading Act 1986 where those Acts apply and cannot lawfully be
+    excluded. If you are acquiring from us for business purposes, you agree that the
+    Consumer Guarantees Act does not apply.
+  </p>
+
+  <h2>9. Privacy</h2>
+  <p>
+    Our <a href={url('/privacy/')}>Privacy Policy</a> explains what we do with information
+    you submit here, and forms part of these terms.
+  </p>
+
+  <h2>10. Governing law</h2>
+  <p>
+    These terms are governed by the laws of <mark>[NEW ZEALAND]</mark>, and you submit to
+    the non-exclusive jurisdiction of its courts. If you are a consumer resident
+    elsewhere, this does not deprive you of the protection of mandatory laws in your own
+    country.
+  </p>
+
+  <h2>11. Changes</h2>
+  <p>
+    We may update these terms. The version published here at the time you use the site is
+    the one that applies. The date at the top shows when it last changed.
+  </p>
+
+  <h2>12. Contact</h2>
+  <p>
+    Questions about these terms: <mark>[LEGAL CONTACT EMAIL]</mark>. For anything else,
+    use the <a href={url('/contact/')}>demo request form</a>.
+  </p>
+</LegalLayout>

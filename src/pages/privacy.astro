@@ -1,0 +1,172 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { SITE, url } from '../consts';
+---
+
+<LegalLayout
+  title="Privacy Policy"
+  description={`How ${SITE.name} collects, uses and protects personal information submitted through this website.`}
+  updated="3 August 2026"
+>
+  <p>
+    This policy covers the {SITE.name} website only. It does not cover the {SITE.name}
+    application, which is governed by a separate agreement with each customer.
+  </p>
+
+  <h2>Who is responsible</h2>
+  <p>
+    <mark>[LEGAL ENTITY NAME]</mark> of <mark>[REGISTERED ADDRESS]</mark> is the agency
+    (under the New Zealand Privacy Act 2020) and data controller (under the UK and EU
+    GDPR) for information collected here. Contact us at
+    <mark>[PRIVACY CONTACT EMAIL]</mark>.
+  </p>
+
+  <h2>What we collect</h2>
+
+  <h3>Information you give us</h3>
+  <p>
+    When you submit the demo request form we collect your name, work email address,
+    company name, team size, the systems you currently use, and anything you write in the
+    message field. Providing this is voluntary, but we cannot arrange a demo without a
+    name and an email address.
+  </p>
+
+  <h3>Information collected automatically</h3>
+  <ul>
+    <li>
+      Our host, GitHub Pages, records your IP address and browser user agent in its
+      server logs in order to deliver the site and protect it from abuse. We do not have
+      access to these logs.
+    </li>
+    <li>
+      Our anti-spam provider, hCaptcha, processes your IP address, browser
+      characteristics and interaction data to determine whether you are a human.
+    </li>
+  </ul>
+
+  <h3>Cookies</h3>
+  <p>
+    We set no cookies of our own and run no analytics or advertising trackers. hCaptcha
+    sets cookies that are strictly necessary for it to function. If you never interact
+    with the demo form, no cookies are set by us.
+  </p>
+
+  <h2>Why we use it, and on what basis</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Purpose</th>
+        <th>GDPR lawful basis</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Responding to your demo request and arranging a meeting</td>
+        <td>Steps taken at your request prior to entering a contract (Art. 6(1)(b))</td>
+      </tr>
+      <tr>
+        <td>Following up about that request</td>
+        <td>Our legitimate interest in pursuing a business enquiry you initiated (Art. 6(1)(f))</td>
+      </tr>
+      <tr>
+        <td>Preventing spam and abuse of the form</td>
+        <td>Our legitimate interest in keeping the service secure (Art. 6(1)(f))</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    We do not sell your information, and we do not use it to send marketing unrelated to
+    the request you submitted.
+  </p>
+
+  <h2>Who else processes it</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Provider</th>
+        <th>Role</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Web3Forms</td>
+        <td>Receives the form submission and forwards it to us by email</td>
+      </tr>
+      <tr>
+        <td>hCaptcha (Intuition Machines, Inc.)</td>
+        <td>Spam and abuse prevention</td>
+      </tr>
+      <tr>
+        <td>GitHub (Pages)</td>
+        <td>Website hosting and content delivery</td>
+      </tr>
+      <tr>
+        <td><mark>[EMAIL PROVIDER]</mark></td>
+        <td>Delivers and stores the notification email we receive</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>International transfers</h2>
+  <p>
+    These providers are located outside New Zealand, principally in the United States.
+    Where we transfer personal information overseas we rely on the safeguards required by
+    Information Privacy Principle 12 of the Privacy Act 2020, and, for information covered
+    by the GDPR, on Standard Contractual Clauses or an applicable adequacy decision.
+    <mark>[CONFIRM THE SPECIFIC MECHANISM WITH COUNSEL]</mark>
+  </p>
+
+  <h2>How long we keep it</h2>
+  <p>
+    We keep demo request correspondence for as long as needed to deal with your enquiry,
+    and for up to <mark>[24 months]</mark> afterwards so we have a record of the
+    conversation. You can ask us to delete it sooner at any time.
+  </p>
+
+  <h2>Your rights</h2>
+  <p>Wherever you are, you can ask us to:</p>
+  <ul>
+    <li>confirm whether we hold information about you, and give you a copy;</li>
+    <li>correct anything inaccurate;</li>
+    <li>delete it;</li>
+    <li>stop using it, or restrict how we use it;</li>
+    <li>provide it in a portable format.</li>
+  </ul>
+  <p>
+    Under the GDPR you may also object to processing based on legitimate interests. We
+    respond within 20 working days as required by the Privacy Act 2020, and within one
+    month where the GDPR applies.
+  </p>
+
+  <h2>Complaints</h2>
+  <p>
+    If you are unhappy with how we have handled your information, tell us first at
+    <mark>[PRIVACY CONTACT EMAIL]</mark>. You can also complain to the New Zealand Office
+    of the Privacy Commissioner at
+    <a href="https://www.privacy.org.nz" rel="noopener noreferrer">privacy.org.nz</a>, or,
+    if you are in the EU or UK, to your local supervisory authority.
+  </p>
+
+  <h2>Security</h2>
+  <p>
+    The site is served over HTTPS. Form submissions are encrypted in transit. No system is
+    perfectly secure, so please do not send us sensitive information through the demo
+    form.
+  </p>
+
+  <h2>Children</h2>
+  <p>
+    This is a business product. We do not knowingly collect information from anyone under
+    16.
+  </p>
+
+  <h2>Changes</h2>
+  <p>
+    If we change this policy we will update the date at the top of this page. Material
+    changes will be signposted on the site.
+  </p>
+
+  <p>
+    See also our <a href={url('/terms/')}>Terms of Service</a>.
+  </p>
+</LegalLayout>
