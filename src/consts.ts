@@ -113,7 +113,7 @@ export const FEATURES: Feature[] = [
     summary: 'Connect the tools you already run your business on.',
     points: [
       'Shopify and WooCommerce — orders sync inbound and deplete stock via BOM',
-      'Xero and QuickBooks Online — push fulfilled POs as payable bills',
+      'Xero and QuickBooks Online — push fulfilled POs as payable bills (licensed add-on)',
       'Generic webhooks for anything else'
     ]
   },
@@ -140,8 +140,13 @@ export type Plan = {
 };
 
 /**
- * Commercial model: hosting and support are the ONLY differentiators.
- * Every plan includes every feature.
+ * Commercial model: hosting and support differentiate the plans. Every plan
+ * includes every core feature.
+ *
+ * Accounting connectors (Xero, MYOB, QuickBooks Online) are the ONE exception:
+ * they are licensed separately and enforced in software. Any copy here must say
+ * so plainly - claiming "every feature" while gating them would be a misleading
+ * claim under the NZ Fair Trading Act 1986 (see docs/PAID_ADDONS.md section 2).
  *
  * Do not reintroduce caps on users, SKUs, locations or orders. None of them are
  * enforced in the product, so advertising them would be a misleading claim
@@ -159,7 +164,7 @@ export const PLANS: Plan[] = [
     blurb: 'Run it on your own hardware. Your data never leaves your network.',
     cta: 'Request a demo',
     highlights: [
-      'Every feature, no limits',
+      'Every core feature, no usage limits',
       'Unlimited users, SKUs and locations',
       'Docker Compose stack or Windows installer',
       'Twelve months of updates included',
@@ -175,7 +180,7 @@ export const PLANS: Plan[] = [
     featured: true,
     cta: 'Request a demo',
     highlights: [
-      'Every feature, no limits',
+      'Every core feature, no usage limits',
       'Unlimited users, SKUs and locations',
       'Managed hosting with daily backups',
       'Updates applied automatically',
@@ -193,7 +198,7 @@ export const PLANS: Plan[] = [
       'Everything in Cloud',
       'Contractual uptime SLA',
       'Dedicated customer success manager',
-      'Custom integrations included',
+      'Custom integration work included',
       'Deployment in your preferred region',
       'Security review and audit support'
     ]
@@ -203,14 +208,17 @@ export const PLANS: Plan[] = [
 export type Integration = { name: string; note: string };
 
 /**
- * Integration work is sold as a service, quoted per project. These are not
- * feature flags withheld from a tier.
+ * Storefront and bespoke integrations are sold as a service, quoted per project.
+ *
+ * Accounting connectors are different: they are licensed add-ons, enabled with a
+ * licence key and disabled when the licence lapses. Keep that distinction clear
+ * in any copy derived from this list.
  */
 export const INTEGRATIONS: Integration[] = [
   { name: 'Shopify', note: 'Orders sync inbound and deplete raw materials via BOM.' },
   { name: 'WooCommerce', note: 'The same flow for WordPress storefronts.' },
-  { name: 'Xero', note: 'Fulfilled purchase orders pushed across as payable bills.' },
-  { name: 'QuickBooks Online', note: 'The same flow for QuickBooks users.' },
+  { name: 'Xero', note: 'Licensed add-on. Fulfilled purchase orders pushed across as payable bills.' },
+  { name: 'QuickBooks Online', note: 'Licensed add-on. The same flow for QuickBooks users.' },
   { name: 'Custom webhooks', note: 'Generic HTTP hooks for anything you already run.' },
   {
     name: 'Bespoke integration',
